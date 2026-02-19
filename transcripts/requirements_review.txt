@@ -1,0 +1,70 @@
+Requirements Review Meeting — February 14, 2026
+Attendees: Sarah Chen (PM), Marcus Rivera (BA), Dev Patel (Lead Engineer), Lisa Park (QA)
+Duration: 75 minutes
+
+SARAH: Today we're reviewing the finalized requirements for the customer portal redesign,
+specifically the authentication and access control module. Marcus, take it away.
+
+MARCUS: Thanks. The core requirement is single sign-on via SAML 2.0 for our enterprise
+customers. We have 47 enterprise accounts that need this. The identity provider list includes
+Okta, Azure AD, and Google Workspace. We also need to maintain backward compatibility with
+our existing username/password flow for SMB customers.
+
+DEV: SAML 2.0 is doable but it's a significant lift. Are we considering OIDC as an alternative?
+It's simpler to implement and most modern IdPs support it.
+
+MARCUS: The enterprise team specifically called out SAML because two of our largest accounts —
+GlobalFin and MedCore — are locked into SAML-only IdPs. OIDC won't cover them.
+
+DEV: Understood. We'll need a SAML library evaluation — I'm looking at python3-saml vs
+pysaml2. Also, we'll need certificate rotation handling. Marcus, is there a requirement for
+automated certificate rotation or is manual acceptable for v1?
+
+MARCUS: Manual is acceptable for v1. The SLA for certificate rotation is 48 hours after expiry
+notification.
+
+SARAH: What's the impact on the login page UX? We can't just have a dropdown with 50 IdP options.
+
+MARCUS: We'll use domain-based routing. Users enter their email, we detect the domain, and route
+them to the correct IdP automatically. Unknown domains fall through to the password flow.
+
+LISA: From a QA perspective, testing SAML is painful without access to real IdP sandboxes.
+Can we get developer accounts for Okta and Azure AD?
+
+SARAH: I'll action that. Dev, what's your effort estimate for the full SAML implementation?
+
+DEV: Rough estimate: 3 sprints. Sprint 1 is core SAML handshake, Sprint 2 is UI and domain
+routing, Sprint 3 is testing and hardening. That's assuming no major blockers with the
+certificate handling.
+
+SARAH: That aligns with our Q2 deadline. Marcus, are there any compliance requirements we
+haven't captured?
+
+MARCUS: Yes — two important ones. First, all authentication events must be logged to our audit
+trail with session ID, user ID, IdP name, and timestamp. Second, failed authentication
+attempts must trigger account lockout after 5 consecutive failures, with admin unlock workflow.
+
+DEV: The audit logging is straightforward. The lockout logic needs clarification — is the
+lockout per-IdP or global across all auth methods?
+
+MARCUS: Good question. I'll check with Legal and get back to you by Monday.
+
+LISA: I'd also like a test matrix for the lockout scenarios — we need to cover cross-IdP edge cases.
+
+ACTION ITEMS:
+- Sarah: Procure Okta and Azure AD developer accounts for QA (due: Feb 21)
+- Marcus: Clarify with Legal whether lockout is per-IdP or global (due: Feb 17)
+- Marcus: Create test matrix for lockout scenarios (due: Feb 21)
+- Dev: Evaluate python3-saml vs pysaml2 and recommend one (due: Feb 17)
+- Dev: Spike on certificate rotation approach (due: Feb 21)
+- Lisa: Draft QA test plan outline for SAML authentication (due: Feb 21)
+
+OPEN QUESTIONS:
+- Account lockout scope: per-IdP or global? (Marcus to resolve with Legal)
+- Certificate rotation: automated or manual for v1? (Agreed: manual is acceptable)
+- Maximum number of supported IdPs per customer account? (Not yet defined)
+
+DECISIONS MADE:
+- SAML 2.0 selected over OIDC to support GlobalFin and MedCore requirements
+- Manual certificate rotation acceptable for v1 with 48-hour SLA
+- Domain-based IdP routing confirmed as UX approach

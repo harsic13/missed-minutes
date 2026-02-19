@@ -1,0 +1,47 @@
+Sprint Planning Meeting — February 18, 2026
+Attendees: Sarah Chen (PM), Marcus Rivera (BA), Dev Patel (Lead Engineer)
+Duration: 60 minutes
+
+SARAH: Alright team, let's kick off sprint 23 planning. We have 14 stories in the backlog to groom.
+The big theme this sprint is the notification overhaul that Marketing has been pushing for.
+
+MARCUS: I've mapped out the acceptance criteria for the top 8 stories. The notification preference
+center is the anchor item — it's a 13-point story. Do we want to break that down further?
+
+DEV: I'd recommend splitting it. The backend schema migration alone is 5 points. If we keep it
+as one story, it'll block QA for most of the sprint.
+
+SARAH: Good call. Marcus, can you create two sub-stories: one for the schema migration and API
+layer, one for the frontend preference UI?
+
+MARCUS: Will do. That gives us roughly 8 and 5 points respectively.
+
+DEV: Also flagging a technical blocker: our Redis instance is running on version 6.2 and the
+new rate-limiting library requires 7.0. We need a coordinated upgrade window.
+
+SARAH: How long will that take?
+
+DEV: About 4 hours including testing. I'd want to do it in the maintenance window Thursday night.
+
+SARAH: Put that in as a spike for 2 points. Marcus, add it to the board.
+
+MARCUS: Done. So our committed velocity for this sprint: 34 points total. Current backlog
+ready for development: 31 points if we include the Redis spike.
+
+SARAH: Let's also align on the demo for the stakeholders on Friday March 4th. We need to show
+at minimum the notification preference center in a working state.
+
+DEV: That's tight but doable if we start backend work tomorrow. I'll pair with Priya on the
+schema migration first thing.
+
+MARCUS: I'll have the finalized AC in Jira by end of day today.
+
+ACTION ITEMS:
+- Marcus: Split notification preference center story into two sub-stories (due: EOD today)
+- Marcus: Finalize acceptance criteria for all sprint 23 stories in Jira (due: EOD today)
+- Dev: Schedule Redis 7.0 upgrade for Thursday maintenance window
+- Dev: Pair with Priya on schema migration starting tomorrow morning
+- Sarah: Send sprint 23 kickoff email to stakeholders
+
+BLOCKERS: Redis version compatibility issue (owned by Dev, resolution Thursday night)
+SPRINT GOAL: Deliver working notification preference center for March 4th stakeholder demo

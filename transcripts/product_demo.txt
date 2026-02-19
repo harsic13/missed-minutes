@@ -1,0 +1,76 @@
+Product Demo Session — February 11, 2026
+Attendees: Sarah Chen (PM), Marcus Rivera (BA), Dev Patel (Lead Engineer),
+           Jennifer Wu (CTO), Regional Sales Team (Alex Torres, Priya Nair)
+Duration: 45 minutes
+
+SARAH: Welcome everyone. Today we're demoing the new analytics dashboard — the centerpiece
+of our Q1 release. Jennifer, thanks for joining us. Dev will walk through the technical
+implementation after I cover the feature overview.
+
+SARAH: [screen share] Here's the new dashboard home screen. We've replaced the static
+report grid with an interactive canvas. Users can drag, resize, and pin widgets. The date
+range selector now has a live preview — as you drag the range, the charts update in real time.
+
+JENNIFER: This is a significant improvement. How does the real-time update perform with
+large datasets?
+
+DEV: Great question. We implemented incremental loading — the chart skeleton renders
+immediately with cached data from the last run, then we stream the delta updates via
+WebSocket. For our largest customer, that's roughly 2.3 million events per day. We're
+seeing sub-200ms visual update times.
+
+ALEX: Can customers export this to PDF or PowerPoint? That's the number one request I hear
+from enterprise accounts.
+
+SARAH: Absolutely. [navigates to export panel] Here's the export flow. PDF is available now,
+PowerPoint export is shipping in the next minor release in two weeks.
+
+MARCUS: I want to note that the PowerPoint export preserves the chart formatting — gradients,
+fonts, color schemes. Our BA team tested it with 12 customer templates and it was clean.
+
+PRIYA: What about white-labeling? Can customers add their own logo to exports?
+
+SARAH: Custom branding is on the roadmap for Q2. We have the logo upload infrastructure from
+the notification center work — it's a matter of wiring it to the export pipeline.
+
+DEV: [switches to technical slide] Let me show you the architecture briefly. The dashboard
+engine is a React app embedded in an iframe with a PostMessage API. This lets customers
+embed it in their own portals without any CORS issues. The WebSocket server is written in
+Go for performance — it handles 10,000 concurrent connections per node.
+
+JENNIFER: Is there a fallback for clients that can't use WebSockets?
+
+DEV: Yes — we fall back to Server-Sent Events, and if that's blocked, we do long-polling
+at 5-second intervals. The UX degrades gracefully.
+
+JENNIFER: I love the graceful degradation. That's the right approach for enterprise customers
+with strict firewall policies.
+
+SARAH: [returns to demo] Let me show the new drill-down capability. Click any chart element
+and you get a side panel with row-level detail. Marcus, do you want to narrate this?
+
+MARCUS: Sure. So clicking this bar in the conversion funnel opens the user cohort that dropped
+off at that step. You can see their individual session events, device type, and geographic
+region. This was the number one analytics feature request in our last NPS survey.
+
+ALEX: This is going to close deals. Can we get a sandbox environment for prospects to try?
+
+SARAH: We're setting up a demo sandbox with synthetic data by March 1st. I'll send invites
+to the sales team as soon as it's ready.
+
+ACTION ITEMS:
+- Sarah: Send demo sandbox access to sales team by March 1st
+- Sarah: Schedule follow-up demo for Western Region sales team (March 8th proposed)
+- Dev: Confirm PowerPoint export release date (targeting Feb 25th minor release)
+- Marcus: Document drill-down feature specifications for sales enablement deck
+- Jennifer: Review Go WebSocket architecture for security sign-off
+
+FEATURES DEMONSTRATED:
+- Interactive canvas dashboard with drag/resize/pin widgets
+- Real-time chart updates via WebSocket with graceful degradation (SSE → long-poll)
+- PDF export (live), PowerPoint export (2 weeks out)
+- Drill-down to row-level cohort data
+
+UPCOMING ROADMAP ITEMS MENTIONED:
+- Custom branding/white-labeling for exports (Q2)
+- Demo sandbox environment (March 1st)

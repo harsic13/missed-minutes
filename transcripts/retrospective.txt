@@ -1,0 +1,66 @@
+Sprint 22 Retrospective — February 7, 2026
+Attendees: Sarah Chen (PM), Marcus Rivera (BA), Dev Patel (Lead Engineer),
+           Lisa Park (QA), Priya Sharma (Engineer), Tom Bradley (Engineer)
+Duration: 60 minutes
+Facilitator: Sarah Chen
+
+--- WHAT WENT WELL ---
+
+PRIYA: The pair programming sessions this sprint were really effective. Tom and I knocked out
+the WebSocket implementation 2 days ahead of schedule because we were co-located on it.
+
+TOM: Agreed. I'd love to make that a standard practice for complex stories rather than ad hoc.
+
+MARCUS: The acceptance criteria were much clearer this sprint. We added the "definition of
+done" checklist to each story template and it genuinely reduced the back-and-forth with QA.
+
+LISA: Yes — I only had to send 2 stories back for rework this sprint compared to 8 last sprint.
+That's a huge improvement.
+
+DEV: Deployment went smoothly. The new infrastructure-as-code setup for staging means we
+can spin up a fresh environment in 8 minutes. That helped us do 3 preview deploys for
+stakeholder feedback without any ops overhead.
+
+--- WHAT DIDN'T GO WELL ---
+
+LISA: Testing was still bottlenecked by environment stability. The staging DB had 3 outages
+during the sprint and I lost about 6 hours of QA time to environment issues rather than
+actual testing.
+
+DEV: That's on my list to fix. The staging database is on an oversized EC2 instance with
+manual management — I want to move it to RDS with automated failover.
+
+TOM: The sprint backlog changed 3 times in week 2. Mid-sprint scope changes are really
+disruptive — by the time I'd re-estimated, I'd lost a day of coding time.
+
+SARAH: That's fair feedback. Two of those changes were driven by the enterprise customer
+escalation. I'll commit to a change freeze after sprint day 3 except for P0 escalations.
+
+MARCUS: I also want to flag communication during the customer escalation. The sales team
+was making promises to the customer that contradicted what engineering had committed.
+We need a clearer process for customer-facing commitments.
+
+SARAH: I'll schedule a working session with sales leadership to establish the escalation
+protocol. That needs to happen before sprint 23.
+
+--- ACTION ITEMS ---
+
+PROCESS IMPROVEMENTS:
+1. Tom and Priya: Propose pair programming schedule for complex stories in sprint 23 (due: Feb 10)
+2. Marcus: Update story template with improved DoD checklist based on this sprint (due: Feb 10)
+3. Sarah: Establish sprint change freeze policy (day 3 cutoff) and communicate to stakeholders (due: Feb 10)
+4. Sarah: Schedule working session with sales leadership on escalation protocol (due: Feb 14)
+
+TECHNICAL IMPROVEMENTS:
+5. Dev: Create Jira ticket for staging DB migration to RDS with automated failover (due: Feb 10)
+6. Dev: Investigate and fix the 3 staging DB outage root causes (due: Feb 14)
+
+METRICS THIS SPRINT:
+- Story points committed: 34
+- Story points delivered: 31 (91% completion rate)
+- Stories sent back to dev for rework: 2 (down from 8 last sprint)
+- Deployment count: 3 preview deploys + 1 production release
+- Environment-related QA hours lost: 6 hours
+
+SPRINT HEALTH: Yellow (environment stability is a recurring risk)
+TEAM MORALE: High — pair programming and cleaner acceptance criteria lifted energy significantly
